@@ -54,6 +54,28 @@
       "automerge": false
     },
     {
+      "description": "PR の CI で試されないことが多いファイルは、人がマージする。CI で試しているリポジトリでは、各自の renovate.json で戻す",
+      "matchManagers": [
+        "dockerfile",
+        "docker-compose",
+        "terraform"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "公開やデプロイ用の workflow は PR で走らないので、別の PR に分けて人がマージする",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchFileNames": [
+        ".github/workflows/release.{yml,yaml}",
+        ".github/workflows/deploy.{yml,yaml}",
+        ".github/workflows/update-go-version.yml"
+      ],
+      "groupName": "GitHub Actions（公開とデプロイ）",
+      "automerge": false
+    },
+    {
       "description": "この設定が youyo 以外のリポジトリに取り込まれても、そこでは何もしない",
       "matchRepositories": [
         "!youyo/**"

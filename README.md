@@ -4,8 +4,8 @@ youyo のリポジトリで共通に使う [Renovate](https://docs.renovatebot.c
 
 | ファイル | 中身 |
 |---|---|
-| `default.json` | CI が通れば自動でマージする。公開から 3 日待つ（脆弱性の修正も）。major は一覧に出すだけ |
-| `major.json` | major も自動でマージする（GitHub Actions を除く）。PR の CI で単体テストと、E2E か結合テストの両方が走るリポジトリ用 |
+| `default.json` | CI が通れば自動でマージする。公開から 3 日待つ（脆弱性の修正も）。major は一覧に出すだけ。Dockerfile・docker-compose・Terraform と、公開・デプロイ用の workflow の Actions は、人がマージする |
+| `major.json` | major も自動でマージする（GitHub Actions・Dockerfile・docker-compose・Terraform を除く）。PR の CI で単体テストと、E2E か結合テストの両方が走るリポジトリ用 |
 | `manual.json` | PR は作るが、マージは人がする。マージで本番に出るリポジトリなど |
 | `hold.json` | 一覧だけ作り、人が選ぶまで PR も作らない |
 
@@ -21,6 +21,12 @@ youyo のリポジトリで共通に使う [Renovate](https://docs.renovatebot.c
 ```
 
 特定の依存だけの例外は、そのリポジトリの `packageRules` に書く。
+
+Dockerfile などを手動にしているのは、PR の CI で試していないことが多いため。CI で組み立てて試しているリポジトリでは、次のように自動に戻せる。
+
+```json
+"packageRules": [{ "matchManagers": ["dockerfile"], "matchUpdateTypes": ["minor", "patch", "digest"], "automerge": true }]
+```
 
 ## 変えるとき
 
