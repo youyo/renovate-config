@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "テストが足りているリポジトリが足す。major も PR を作り、CI が通れば自動でマージする。GitHub Actions の major は除く（公開・デプロイ用の workflow は PR で試されないため）",
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": false,
+      "automerge": true,
+      "matchManagers": [
+        "!github-actions"
+      ]
+    }
+  ]
+}

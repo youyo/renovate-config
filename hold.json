@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "一覧（Dependency Dashboard）だけ作り、人が選ぶまで PR も作らない。脆弱性の修正も同じ",
+  "dependencyDashboardApproval": true,
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": false
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "automerge": false,
+    "dependencyDashboardApproval": true
+  }
+}

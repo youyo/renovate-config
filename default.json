@@ -1,0 +1,64 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "youyo のリポジトリ共通の決まり。CI が通れば自動でマージ。公開から 3 日待つ。major は一覧に出すだけで、PR も作らない",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":semanticCommits"
+  ],
+  "timezone": "Asia/Tokyo",
+  "schedule": [
+    "on monday"
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 0,
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgeBehaviour": "timestamp-required",
+  "internalChecksFilter": "strict",
+  "minimumReleaseAgePackageManagerSync": true,
+  "automerge": true,
+  "platformAutomerge": false,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": "3 days"
+  },
+  "packageRules": [
+    {
+      "description": "minor と patch は、道具の種類ごとに 1 つの PR",
+      "matchManagers": [
+        "npm",
+        "gomod",
+        "pep621",
+        "mise",
+        "terraform"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "{{manager}} の minor と patch",
+      "groupSlug": "{{manager}}-minor-patch"
+    },
+    {
+      "description": "GitHub Actions は 1 つの PR",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "major は、一覧で選ぶまで PR を作らず、選んでも自動ではマージしない",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "この設定が youyo 以外のリポジトリに取り込まれても、そこでは何もしない",
+      "matchRepositories": [
+        "!youyo/**"
+      ],
+      "enabled": false
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[tools]
+node = "26.15.1"
+
+[tasks.lint]
+description = "設定を Renovate 公式の検証ツールで確かめる"
+run = "for f in default major manual hold; do npx --yes --package renovate@45.51.3 -- renovate-config-validator --strict --no-global $f.json || exit 1; done"
